@@ -1,0 +1,109 @@
+import React, { useState } from 'react';
+
+const LoginForm = () => {
+  // Step 1: Initialize state for username, password, and error message
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+
+  // Step 2: Handle form submission
+  const handleSubmit = (e) => {
+    e.preventDefault(); // Prevent page reload
+
+    // Step 3: Basic validation
+    if (!username || !password) {
+      setError('Both fields are required.');
+      return;
+    }
+
+    // Step 4: Log credentials to console (for demo)
+    console.log(`Username: ${username}`);
+    console.log(`Password: ${password}`);
+
+    // Step 5: Clear form and error after successful submission
+    setError('');
+    setUsername('');
+    setPassword('');
+  };
+
+  return (
+    <div style={styles.container}>
+      <h2 style={styles.title}>Login Form</h2>
+      <form onSubmit={handleSubmit} style={styles.form}>
+        {/* Username Field */}
+        <input
+          type="text"
+          placeholder="Enter username"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          style={styles.input}
+        />
+
+        {/* Password Field */}
+        <input
+          type="password"
+          placeholder="Enter password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          style={styles.input}
+        />
+
+        {/* Submit Button */}
+        <button type="submit" style={styles.button}>
+          Login
+        </button>
+
+        {/* Validation Message */}
+        {error && <p style={styles.error}>{error}</p>}
+      </form>
+    </div>
+  );
+};
+
+// Inline CSS for quick styling
+const styles = {
+  container: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: '100vh',
+    backgroundColor: '#f4f6f8',
+  },
+  title: {
+    marginBottom: '20px',
+    color: '#333',
+  },
+  form: {
+    display: 'flex',
+    flexDirection: 'column',
+    width: '300px',
+    background: '#fff',
+    padding: '30px',
+    borderRadius: '10px',
+    boxShadow: '0 4px 8px rgba(0,0,0,0.1)',
+  },
+  input: {
+    marginBottom: '15px',
+    padding: '10px',
+    fontSize: '16px',
+    borderRadius: '5px',
+    border: '1px solid #ccc',
+  },
+  button: {
+    backgroundColor: '#007bff',
+    color: '#fff',
+    padding: '10px',
+    fontSize: '16px',
+    border: 'none',
+    borderRadius: '5px',
+    cursor: 'pointer',
+  },
+  error: {
+    marginTop: '10px',
+    color: 'red',
+    textAlign: 'center',
+  },
+};
+
+export default LoginForm;
